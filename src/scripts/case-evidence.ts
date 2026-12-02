@@ -23,11 +23,17 @@ export function initCaseEvidence(): void {
     if (!dialog || !content) return;
     const clone = detail.cloneNode(true) as HTMLElement;
     clone.removeAttribute('id');
+    clone.querySelector('h3')?.setAttribute('id', 'case-dialog-title');
     content.replaceChildren(clone);
+    dialog.setAttribute('aria-labelledby', 'case-dialog-title');
+    dialog.removeAttribute('aria-label');
     returnFocus = trigger ?? document.querySelector<HTMLAnchorElement>(`a[href="#${detail.id}"]`);
     if (!dialog.open) dialog.showModal();
     dialog.querySelector<HTMLButtonElement>('[data-case-close]')?.focus();
   };
+
+  if (!currentDialog()) return;
+  document.documentElement.classList.add('has-case-dialog');
 
   document.addEventListener('click', (event) => {
     if (!(event.target instanceof Element)) return;

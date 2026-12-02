@@ -310,6 +310,7 @@ export const FdeServiceCollection: Collection = {
           text('slug', '分享链接标识（英文小写）', { required: true }),
           text('title', '案例标题', { required: true }),
           text('clientLabel', '获准公开的客户名或匿名描述', { required: true }),
+          longText('decisionNote', '选型参考（编辑提炼，非客户结果）', { required: true }),
           longText('situation', '业务问题', { required: true }),
           longText('work', '实际实施范围', { required: true }),
           longText('result', '实际结果（含口径与时间）', { required: true }),
@@ -317,7 +318,7 @@ export const FdeServiceCollection: Collection = {
           text('sourceUrl', '获准公开的独立来源链接'),
           items(
             'slides',
-            '获准公开的 PPT 页面（仅图片，不上传原 PPT）',
+            '获准公开的 PPT 页面（可留空；仅图片，不上传原 PPT）',
             [
               { type: 'image', name: 'src', label: '导出图片', required: true },
               number('w', '原始宽度（px）', { required: true }),

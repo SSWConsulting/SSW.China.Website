@@ -182,12 +182,14 @@ const totalDays = c.estimate.items.reduce((sum, item) => sum + item.days, 0);
         <p class="section__intro" data-tina-field={tf(c.evidence, 'intro')}>{c.evidence.intro}</p>
       </div>
       <ul class="fde-guide__case-list">
-        {c.evidence.cases.map((caseItem) => (
+        {c.evidence.cases.map((caseItem, i) => (
           <li>
             <a class="fde-guide__case-link" href={`#case-${caseItem.slug}`} data-case-open>
+              <span class="fde-guide__number" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
               <span data-tina-field={tf(caseItem, 'clientLabel')}>{caseItem.clientLabel}</span>
               <strong data-tina-field={tf(caseItem, 'title')}>{caseItem.title}</strong>
-              <span>查看独立案例证据 <span aria-hidden="true">↗</span></span>
+              <span class="fde-guide__case-takeaway" data-tina-field={tf(caseItem, 'decisionNote')}>{caseItem.decisionNote}</span>
+              <span>查看案例详情 <span aria-hidden="true">↗</span></span>
             </a>
           </li>
         ))}
@@ -197,6 +199,7 @@ const totalDays = c.estimate.items.reduce((sum, item) => sum + item.days, 0);
           <article class="fde-guide__case-detail" id={`case-${caseItem.slug}`}>
             <p class="fde-guide__sheet-kicker" data-tina-field={tf(caseItem, 'clientLabel')}>{caseItem.clientLabel}</p>
             <h3 data-tina-field={tf(caseItem, 'title')}>{caseItem.title}</h3>
+            <p class="fde-guide__case-takeaway"><strong>选型参考：</strong><span data-tina-field={tf(caseItem, 'decisionNote')}>{caseItem.decisionNote}</span></p>
             <dl>
               <div><dt>业务问题</dt><dd data-tina-field={tf(caseItem, 'situation')}>{caseItem.situation}</dd></div>
               <div><dt>实施范围</dt><dd data-tina-field={tf(caseItem, 'work')}>{caseItem.work}</dd></div>
@@ -204,16 +207,18 @@ const totalDays = c.estimate.items.reduce((sum, item) => sum + item.days, 0);
             </dl>
             <p class="fde-guide__fineprint" data-tina-field={tf(caseItem, 'sourceNote')}>{caseItem.sourceNote}</p>
             {caseItem.sourceUrl && <p><a href={caseItem.sourceUrl} target="_blank" rel="noopener noreferrer">查看获准公开的来源 <span class="sr-only">（在新标签页打开）</span></a></p>}
-            <ol class="fde-guide__slides">
-              {caseItem.slides.map((slide) => (
-                <li>
-                  <figure>
-                    <img src={slide.src} width={slide.w} height={slide.h} alt={slide.alt} loading="lazy" />
-                    <figcaption data-tina-field={tf(slide, 'caption')}>{slide.caption}</figcaption>
-                  </figure>
-                </li>
-              ))}
-            </ol>
+            {caseItem.slides.length > 0 && (
+              <ol class="fde-guide__slides">
+                {caseItem.slides.map((slide) => (
+                  <li>
+                    <figure>
+                      <img src={slide.src} width={slide.w} height={slide.h} alt={slide.alt} loading="lazy" />
+                      <figcaption data-tina-field={tf(slide, 'caption')}>{slide.caption}</figcaption>
+                    </figure>
+                  </li>
+                ))}
+              </ol>
+            )}
           </article>
         ))}
       </div>

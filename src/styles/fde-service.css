@@ -301,8 +301,25 @@
     text-underline-offset: 4px;
   }
 
+  .fde-guide__case-takeaway {
+    color: var(--c-text-2);
+    line-height: var(--lh-body);
+  }
+
+  .fde-guide__case-detail > .fde-guide__case-takeaway {
+    margin-block-start: var(--s-16);
+  }
+
+  .fde-guide__case-detail > .fde-guide__case-takeaway strong {
+    color: var(--c-text);
+  }
+
   .fde-guide__case-details {
     margin-block-start: var(--s-32);
+  }
+
+  html.has-case-dialog .fde-guide__case-details {
+    display: none;
   }
 
   .fde-guide__case-detail {
