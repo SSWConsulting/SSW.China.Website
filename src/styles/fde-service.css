@@ -1,4 +1,25 @@
 @layer components {
+  /* This guide is a dark editorial page, including when the rest of the site is light. */
+  .fde-service-page {
+    --c-bg: #181818;
+    --c-panel: #242424;
+    --c-text: #f5f5f5;
+    --c-text-2: #bbbbbb;
+    --c-divider: #404040;
+    --c-control: #797979;
+    --c-focus: #f5f5f5;
+    --c-brand-text: #d26e6e;
+    --c-nav-bg: #181818;
+    --c-nav-border: rgb(255 255 255 / 30%);
+    --logo-dark: block;
+    --logo-light: none;
+    color-scheme: dark;
+  }
+
+  .fde-service-page [data-theme-toggle] {
+    display: none;
+  }
+
   .fde-guide__hero {
     padding-block-start: var(--s-24);
     border-block-end: 1px solid var(--c-divider);
@@ -360,10 +381,11 @@
     aspect-ratio: 16 / 9;
     padding: 22px 28px 14px;
     overflow: auto;
-    border: 1px solid #dedede;
-    border-block-start: 10px solid #c53838;
-    background: #fff;
-    color: #252525;
+    border: 1px solid var(--c-hero-worst);
+    border-block-start: 10px solid var(--c-brand);
+    background: var(--c-product-bg);
+    color: var(--c-product-text);
+    color-scheme: dark;
     font-size: clamp(0.76rem, 1.35vw, 1rem);
     line-height: 1.52;
   }
@@ -384,13 +406,13 @@
     display: inline-block;
     max-width: 75%;
     padding: 5px 18px;
-    background: #c53838;
-    color: #fff;
+    background: var(--c-brand);
+    color: var(--c-on-brand);
     font-weight: 700;
   }
 
   .fde-slide__series {
-    color: #ae3030;
+    color: var(--c-product-text-2);
     font-weight: 700;
     white-space: nowrap;
   }
@@ -407,7 +429,7 @@
     gap: 12px;
     align-items: center;
     margin-block-start: 10px;
-    color: #606060;
+    color: var(--c-product-text-2);
   }
 
   .fde-slide__head p::before {
@@ -415,7 +437,7 @@
     flex: none;
     width: 46px;
     height: 3px;
-    background: #c53838;
+    background: var(--c-brand);
   }
 
   .fde-slide__body {
@@ -457,13 +479,13 @@
     min-width: 0;
     padding: 16px 18px;
     overflow-y: auto;
-    border: 1px solid #dedede;
-    border-block-start: 4px solid #c53838;
-    background: #f7f7f7;
+    border: 1px solid var(--c-hero-worst);
+    border-block-start: 4px solid var(--c-brand);
+    background: var(--c-product-bg-hover);
   }
 
   .fde-slide__panel h5 {
-    color: #a72e2e;
+    color: var(--c-product-text);
     font-size: 1.1em;
   }
 
@@ -479,7 +501,7 @@
   }
 
   .fde-slide__panel li::marker {
-    color: #b83737;
+    color: var(--c-product-text-2);
   }
 
   .fde-slide__table-scroll {
@@ -492,7 +514,7 @@
   }
 
   .fde-slide__table-scroll:focus-visible {
-    outline: 2px solid #a72e2e;
+    outline: 2px solid var(--c-product-text);
     outline-offset: -2px;
   }
 
@@ -506,23 +528,23 @@
   .fde-slide th,
   .fde-slide td {
     padding: 10px 13px;
-    border: 1px solid #ddd;
+    border: 1px solid var(--c-hero-worst);
     text-align: start;
     vertical-align: middle;
   }
 
   .fde-slide thead th {
-    background: #c53838;
-    color: #fff;
+    background: var(--c-brand);
+    color: var(--c-on-brand);
   }
 
   .fde-slide tbody tr:nth-child(odd) {
-    background: #f5f5f5;
+    background: var(--c-product-bg-hover);
   }
 
   .fde-slide tbody th {
     width: 19%;
-    color: #a72e2e;
+    color: var(--c-product-text);
   }
 
   .fde-slide--comparison table {
@@ -531,19 +553,19 @@
 
   .fde-slide--comparison tbody th {
     width: 12%;
-    color: #252525;
+    color: var(--c-product-text);
   }
 
   .fde-slide__footnote {
-    color: #8a2929;
+    color: var(--c-product-text-2);
     font-size: 0.82em;
   }
 
   .fde-slide__footer {
     margin-block-start: auto;
     padding-block-start: 8px;
-    border-block-start: 1px solid #ddd;
-    color: #777;
+    border-block-start: 1px solid var(--c-hero-worst);
+    color: var(--c-product-text-2);
     font-size: 0.75em;
   }
 
@@ -553,9 +575,10 @@
     padding: 0;
     overflow-y: auto;
     overscroll-behavior: contain;
-    border: 1px solid var(--c-control);
-    background: var(--c-bg);
-    color: var(--c-text);
+    border: 1px solid var(--c-product-text-2);
+    background: var(--c-product-bg);
+    color: var(--c-product-text);
+    color-scheme: dark;
   }
 
   .fde-guide__dialog::backdrop {
@@ -581,10 +604,15 @@
   .fde-guide__dialog-close,
   .fde-guide__dialog-nav button {
     padding: var(--s-8) var(--s-16);
-    border: 1px solid var(--c-control);
-    background: var(--c-panel);
-    color: var(--c-text);
+    border: 1px solid var(--c-product-text-2);
+    background: var(--c-product-bg-hover);
+    color: var(--c-product-text);
     cursor: pointer;
+  }
+
+  .fde-guide__dialog-close:hover,
+  .fde-guide__dialog-nav button:not(:disabled):hover {
+    background: var(--c-hero-worst);
   }
 
   .fde-guide__dialog-nav button:disabled {
@@ -599,12 +627,16 @@
 
   .fde-guide__dialog-source {
     padding: 0 var(--s-16) var(--s-16);
-    color: var(--c-text-2);
+    color: var(--c-product-text-2);
     font-size: var(--fs-small);
   }
 
   .fde-guide__dialog-close:focus-visible,
-  .fde-guide__dialog-nav button:focus-visible,
+  .fde-guide__dialog-nav button:focus-visible {
+    outline: 2px solid var(--c-product-text);
+    outline-offset: 3px;
+  }
+
   .fde-guide__case-link:focus-visible {
     outline: 2px solid var(--c-focus);
     outline-offset: 3px;
@@ -692,7 +724,7 @@
     .fde-slide__scroll-hint {
       display: block;
       margin-block-end: 6px;
-      color: #666;
+      color: var(--c-product-text-2);
       font-size: 0.78rem;
     }
 
