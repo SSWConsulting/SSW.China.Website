@@ -162,13 +162,17 @@ export const fdeService = load(
           sourceUrl: opt.pipe(z.url({ protocol: /^https:$/ }).optional()),
           slides: list(
             z.object({
-              src: req,
-              w: z.number().int().positive(),
-              h: z.number().int().positive(),
-              alt: req,
-              caption: req,
+              title: req,
+              subtitle: req,
+              layout: z.enum(['intro', 'two', 'three', 'four', 'table', 'comparison']),
+              panels: list(z.object({ heading: req, body: opt, bullets: strings(0) }), 0),
+              rows: list(
+                z.object({ label: req, detail: opt, before: opt, after: opt, record: opt }),
+                0,
+              ),
+              footnote: opt,
             }),
-            0,
+            1,
           ),
         }),
         0,

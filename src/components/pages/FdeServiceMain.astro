@@ -1,6 +1,7 @@
 ---
 /** 交付方式决策页正文。内容来自 Tina 文档，结构保持稳定。 */
 import Cta from '../sections/Cta.astro';
+import FdeCaseSlide from './FdeCaseSlide.astro';
 import { tf } from '../../lib/tina-field.ts';
 import type { fdeService } from '../../lib/pages.ts';
 
@@ -189,13 +190,13 @@ const totalDays = c.estimate.items.reduce((sum, item) => sum + item.days, 0);
               <span data-tina-field={tf(caseItem, 'clientLabel')}>{caseItem.clientLabel}</span>
               <strong data-tina-field={tf(caseItem, 'title')}>{caseItem.title}</strong>
               <span class="fde-guide__case-takeaway" data-tina-field={tf(caseItem, 'decisionNote')}>{caseItem.decisionNote}</span>
-              <span>查看案例详情 <span aria-hidden="true">↗</span></span>
+              <span>逐页查看案例 <span aria-hidden="true">↗</span></span>
             </a>
           </li>
         ))}
       </ul>
       <div class="fde-guide__case-details">
-        {c.evidence.cases.map((caseItem) => (
+        {c.evidence.cases.map((caseItem, caseIndex) => (
           <article class="fde-guide__case-detail" id={`case-${caseItem.slug}`}>
             <p class="fde-guide__sheet-kicker" data-tina-field={tf(caseItem, 'clientLabel')}>{caseItem.clientLabel}</p>
             <h3 data-tina-field={tf(caseItem, 'title')}>{caseItem.title}</h3>
@@ -207,24 +208,24 @@ const totalDays = c.estimate.items.reduce((sum, item) => sum + item.days, 0);
             </dl>
             <p class="fde-guide__fineprint" data-tina-field={tf(caseItem, 'sourceNote')}>{caseItem.sourceNote}</p>
             {caseItem.sourceUrl && <p><a href={caseItem.sourceUrl} target="_blank" rel="noopener noreferrer">查看获准公开的来源 <span class="sr-only">（在新标签页打开）</span></a></p>}
-            {caseItem.slides.length > 0 && (
-              <ol class="fde-guide__slides">
-                {caseItem.slides.map((slide) => (
-                  <li>
-                    <figure>
-                      <img src={slide.src} width={slide.w} height={slide.h} alt={slide.alt} loading="lazy" />
-                      <figcaption data-tina-field={tf(slide, 'caption')}>{slide.caption}</figcaption>
-                    </figure>
-                  </li>
-                ))}
-              </ol>
-            )}
+            <div class="fde-guide__deck" data-case-deck>
+              {caseItem.slides.map((slide, pageIndex) => <FdeCaseSlide slide={slide} caseIndex={caseIndex} pageIndex={pageIndex} pageCount={caseItem.slides.length} clientLabel={caseItem.clientLabel} />)}
+            </div>
           </article>
         ))}
       </div>
-      <dialog class="fde-guide__dialog" aria-label="案例证据" data-case-dialog>
-        <button type="button" class="fde-guide__dialog-close" data-case-close aria-label="关闭案例">关闭 <span aria-hidden="true">×</span></button>
+      <dialog class="fde-guide__dialog" aria-labelledby="case-dialog-title" data-case-dialog>
+        <div class="fde-guide__dialog-top">
+          <h3 id="case-dialog-title" data-case-dialog-title>案例详情</h3>
+          <button type="button" class="fde-guide__dialog-close" data-case-close aria-label="关闭案例">关闭 <span aria-hidden="true">×</span></button>
+        </div>
         <div data-case-dialog-content></div>
+        <nav class="fde-guide__dialog-nav" aria-label="案例翻页">
+          <button type="button" data-case-prev aria-label="上一页">← 上一页</button>
+          <span data-case-counter aria-live="polite"></span>
+          <button type="button" data-case-next aria-label="下一页">下一页 →</button>
+        </nav>
+        <p class="fde-guide__dialog-source" data-case-source></p>
       </dialog>
     </div>
   </section>
