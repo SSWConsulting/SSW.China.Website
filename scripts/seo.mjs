@@ -52,6 +52,7 @@ const PAGES = [
   { route: '/services/ai-apps/', src: 'services/ai-apps/index.html', priority: '0.9' },
   { route: '/chinafy/', src: 'chinafy/index.html', priority: '0.8' },
   { route: '/about/', src: 'about/index.html', priority: '0.7' },
+  { route: '/fde-service/', src: 'fde-service/index.html', priority: '0.8' },
 ];
 
 const read = (rel) => readFileSync(resolve(root, rel), 'utf8');

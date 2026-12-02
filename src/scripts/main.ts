@@ -7,6 +7,7 @@ import { initGlobe } from './globe';
 import { initReveal, revealAll, cancelOneShots } from './reveal';
 import { initSplitWords } from './split-words';
 import { initWecomModal } from './wecom-modal';
+import { initCaseEvidence } from './case-evidence';
 import { motionOff, onMotionChange } from './motion';
 import { initVisualEditing } from './visual-editing';
 
@@ -17,6 +18,7 @@ initRegionMenu();
 initRipple();
 const menu = initNav();
 initWecomModal(menu);
+initCaseEvidence();
 initCoreCarousel();
 initGlobe();
 // 必须在 initReveal 之前：切词会重写标题的子节点，

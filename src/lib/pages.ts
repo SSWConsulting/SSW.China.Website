@@ -1,5 +1,5 @@
 import { z } from 'astro/zod';
-import { list, load, req } from './content.ts';
+import { list, load, opt, req } from './content.ts';
 
 /**
  * 各页面的文案（content/pages/*.json，后台「页面」下各项）。
@@ -31,6 +31,7 @@ export const home = load(
       stages: list(z.object({ name: req, description: req, focus: req })),
       modes: req,
       note: req,
+      linkLabel: req,
     }),
     cases: z.object({ title: req }),
     whyUs: z.object({ title: req, paragraphs: strings(), recognitionLabel: req }),
@@ -94,6 +95,90 @@ export const about = load(
     offices: entry,
     community: entry,
     recognition: z.object({ title: req }),
+  }),
+);
+
+/** 三种交付方式的决策指南；案例为空时不输出证据入口。 */
+export const fdeService = load(
+  'pages/fde-service',
+  z.object({
+    seo: seoSchema,
+    name: req,
+    hero: z.object({ eyebrow: req, title: req, lede: req, note: req }),
+    decision: z.object({
+      title: req,
+      questions: list(z.object({ question: req, answer: req }), 3),
+    }),
+    comparison: z.object({
+      title: req,
+      intro: req,
+      models: list(
+        z.object({
+          name: req,
+          summary: req,
+          fit: req,
+          notFit: req,
+          pricing: req,
+          deliverables: req,
+          yourRole: req,
+        }),
+        3,
+      ),
+    }),
+    estimate: z.object({
+      title: req,
+      intro: req,
+      columns: z.object({ task: req, role: req, days: req, evidence: req }),
+      items: list(
+        z.object({ task: req, role: req, days: z.number().int().nonnegative(), evidence: req }),
+      ),
+      exampleNote: req,
+      assumptions: req,
+      changeTitle: req,
+      changeSteps: list(z.object({ title: req, text: req })),
+      changeNote: req,
+    }),
+    acceptance: z.object({
+      title: req,
+      intro: req,
+      stages: list(z.object({ name: req, description: req }), 2),
+      checklistTitle: req,
+      checklist: list(z.object({ item: req, proof: req })),
+      note: req,
+    }),
+    evidence: z.object({
+      title: req,
+      intro: req,
+      cases: list(
+        z.object({
+          slug: req.regex(/^[a-z0-9-]+$/, '仅使用小写英文、数字和连字符'),
+          title: req,
+          clientLabel: req,
+          decisionNote: req,
+          situation: req,
+          work: req,
+          result: req,
+          sourceNote: req,
+          sourceUrl: opt.pipe(z.url({ protocol: /^https:$/ }).optional()),
+          slides: list(
+            z.object({
+              title: req,
+              subtitle: req,
+              layout: z.enum(['intro', 'two', 'three', 'four', 'table', 'comparison']),
+              panels: list(z.object({ heading: req, body: opt, bullets: strings(0) }), 0),
+              rows: list(
+                z.object({ label: req, detail: opt, before: opt, after: opt, record: opt }),
+                0,
+              ),
+              footnote: opt,
+            }),
+            1,
+          ),
+        }),
+        0,
+      ),
+    }),
+    cta: z.object({ title: req, lead: req, button: req }),
   }),
 );
 

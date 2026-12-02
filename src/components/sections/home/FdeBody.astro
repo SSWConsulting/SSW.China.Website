@@ -34,3 +34,6 @@ import { tf } from '../../../lib/tina-field.ts';
     <p class="caption fde__note" data-reveal data-tina-field={tf(fde, 'note')}>
       {fde.note}
     </p>
+    <p class="fde__more" data-reveal>
+      <a href="/fde-service/" data-tina-field={tf(fde, 'linkLabel')}>{fde.linkLabel}<span aria-hidden="true"> ↗</span></a>
+    </p>

@@ -1,0 +1,79 @@
+---
+/** 用可编辑网页文字重排案例 PDF 的 16:9 页面。 */
+import { tf } from '../../lib/tina-field.ts';
+import type { fdeService } from '../../lib/pages.ts';
+
+type Case = (typeof fdeService.evidence.cases)[number];
+
+interface Props {
+  slide: Case['slides'][number];
+  caseIndex: number;
+  pageIndex: number;
+  pageCount: number;
+  clientLabel: string;
+}
+
+const { slide, caseIndex, pageIndex, pageCount, clientLabel } = Astro.props;
+const caseNumber = String(caseIndex + 1).padStart(2, '0');
+const pageNumber = String(pageIndex + 1).padStart(2, '0');
+---
+
+<section class={`fde-slide fde-slide--${slide.layout}`} data-case-slide role="group" aria-roledescription="幻灯片" aria-label={`第 ${pageIndex + 1} 页，共 ${pageCount} 页：${slide.title}`}>
+  <div class="fde-slide__top">
+    <span class="fde-slide__tag">{clientLabel}</span>
+    <span class="fde-slide__series">案例 {caseNumber} / 05</span>
+  </div>
+  <header class="fde-slide__head">
+    <h4 data-tina-field={tf(slide, 'title')}>{slide.title}</h4>
+    <p data-tina-field={tf(slide, 'subtitle')}>{slide.subtitle}</p>
+  </header>
+  <div class="fde-slide__body">
+    {slide.panels.length > 0 && (
+      <div class="fde-slide__panels">
+        {slide.panels.map((panel) => (
+          <section class="fde-slide__panel">
+            <h5 data-tina-field={tf(panel, 'heading')}>{panel.heading}</h5>
+            {panel.body && <p data-tina-field={tf(panel, 'body')}>{panel.body}</p>}
+            {panel.bullets.length > 0 && (
+              <ul>
+                {panel.bullets.map((point) => <li>{point}</li>)}
+              </ul>
+            )}
+          </section>
+        ))}
+      </div>
+    )}
+    {slide.rows.length > 0 && (
+      <>
+        <p class="fde-slide__scroll-hint" aria-hidden="true">左右滑动查看完整表格 →</p>
+        <div class="fde-slide__table-scroll" role="region" aria-label={slide.title} tabindex="0">
+        <table>
+          <thead>
+            {slide.layout === 'comparison' ? (
+              <tr><th scope="col">环节</th><th scope="col">原来怎么做</th><th scope="col">现在怎么做</th><th scope="col">业务记录</th></tr>
+            ) : (
+              <tr><th scope="col">维度</th><th scope="col">内容</th></tr>
+            )}
+          </thead>
+          <tbody>
+            {slide.rows.map((row) => (
+              <tr>
+                <th scope="row" data-tina-field={tf(row, 'label')}>{row.label}</th>
+                {slide.layout === 'comparison' ? (
+                  <>
+                    <td data-tina-field={tf(row, 'before')}>{row.before}</td>
+                    <td data-tina-field={tf(row, 'after')}>{row.after}</td>
+                    <td data-tina-field={tf(row, 'record')}>{row.record}</td>
+                  </>
+                ) : <td data-tina-field={tf(row, 'detail')}>{row.detail}</td>}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        </div>
+      </>
+    )}
+  </div>
+  {slide.footnote && <p class="fde-slide__footnote" data-tina-field={tf(slide, 'footnote')}>{slide.footnote}</p>}
+  <footer class="fde-slide__footer"><span>SSW AI 业务 · 企业 AI 转型</span><span>{caseNumber} / 05</span><span>{pageNumber} / {String(pageCount).padStart(2, '0')}</span></footer>
+</section>

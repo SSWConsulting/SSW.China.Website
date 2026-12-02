@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import JsonLd from '../components/JsonLd.astro';
+import Editable from '../components/Editable.astro';
+import FdeServiceMain from '../components/pages/FdeServiceMain.astro';
+import { site } from '../config/site.ts';
+import { fdeService as c } from '../lib/pages.ts';
+
+const path = '/fde-service/';
+const origin = site.seo.origin;
+---
+
+<Base title={c.seo.title} description={c.seo.description} path={path} bodyClass="fde-service-page">
+  <JsonLd
+    slot="head"
+    data={{
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: '首页', item: `${origin}/` },
+        { '@type': 'ListItem', position: 2, name: c.name },
+      ],
+    }}
+  />
+  <Editable as="main" island="fdeService" id="main" tabindex="-1" primary><FdeServiceMain c={c} /></Editable>
+</Base>

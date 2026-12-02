@@ -1,0 +1,234 @@
+---
+/** 交付方式决策页正文。内容来自 Tina 文档，结构保持稳定。 */
+import Cta from '../sections/Cta.astro';
+import FdeCaseSlide from './FdeCaseSlide.astro';
+import { tf } from '../../lib/tina-field.ts';
+import type { fdeService } from '../../lib/pages.ts';
+
+interface Props {
+  c: typeof fdeService;
+}
+
+const { c } = Astro.props;
+const totalDays = c.estimate.items.reduce((sum, item) => sum + item.days, 0);
+---
+
+<nav class="breadcrumb" aria-label="面包屑">
+  <div class="container">
+    <ol>
+      <li><a href="/">首页</a></li>
+      <li aria-current="page" data-tina-field={tf(c, 'name')}>{c.name}</li>
+    </ol>
+  </div>
+</nav>
+
+<section class="section fde-guide__hero" aria-labelledby="page-title">
+  <div class="container fde-guide__hero-inner">
+    <div>
+      <p class="eyebrow" data-tina-field={tf(c.hero, 'eyebrow')}>{c.hero.eyebrow}</p>
+      <h1 id="page-title" data-tina-field={tf(c.hero, 'title')}>{c.hero.title}</h1>
+      <p class="lead fde-guide__lede" data-tina-field={tf(c.hero, 'lede')}>{c.hero.lede}</p>
+      <div class="btn-row fde-guide__hero-actions">
+        <a class="btn btn--primary" href="#compare" data-ripple>看三种方式怎么选</a>
+        <a class="fde-guide__text-link" href="#estimate">看人天如何估算 <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <aside class="fde-guide__hero-note" aria-label="阅读说明">
+      <span class="fde-guide__note-index" aria-hidden="true">阅读提示</span>
+      <p data-tina-field={tf(c.hero, 'note')}>{c.hero.note}</p>
+    </aside>
+  </div>
+</section>
+
+<section class="section fde-guide__decision" aria-labelledby="decision-title">
+  <div class="container">
+    <div class="section__head" data-reveal-group>
+      <span class="accent-rule" data-reveal aria-hidden="true"></span>
+      <h2 id="decision-title" data-reveal data-tina-field={tf(c.decision, 'title')}>{c.decision.title}</h2>
+    </div>
+    <ol class="fde-guide__questions" data-reveal-group>
+      {c.decision.questions.map((item, i) => (
+        <li class="fde-guide__question" data-reveal>
+          <span class="fde-guide__number" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <h3 data-tina-field={tf(item, 'question')}>{item.question}</h3>
+          <p data-tina-field={tf(item, 'answer')}>{item.answer}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<section class="section fde-guide__compare" id="compare" aria-labelledby="compare-title">
+  <div class="container">
+    <div class="section__head" data-reveal-group>
+      <span class="accent-rule" data-reveal aria-hidden="true"></span>
+      <h2 id="compare-title" data-reveal data-tina-field={tf(c.comparison, 'title')}>{c.comparison.title}</h2>
+      <p class="section__intro" data-reveal data-tina-field={tf(c.comparison, 'intro')}>{c.comparison.intro}</p>
+    </div>
+    <div class="fde-guide__models" data-reveal-group>
+      {c.comparison.models.map((model, i) => (
+        <article class="fde-guide__model" data-reveal>
+          <div class="fde-guide__model-head">
+            <span class="fde-guide__number" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <h3 data-tina-field={tf(model, 'name')}>{model.name}</h3>
+            <p data-tina-field={tf(model, 'summary')}>{model.summary}</p>
+          </div>
+          <dl>
+            <div><dt>适合</dt><dd data-tina-field={tf(model, 'fit')}>{model.fit}</dd></div>
+            <div><dt>不适合</dt><dd data-tina-field={tf(model, 'notFit')}>{model.notFit}</dd></div>
+            <div><dt>怎么计费</dt><dd data-tina-field={tf(model, 'pricing')}>{model.pricing}</dd></div>
+            <div><dt>交付什么</dt><dd data-tina-field={tf(model, 'deliverables')}>{model.deliverables}</dd></div>
+            <div><dt>你需要做什么</dt><dd data-tina-field={tf(model, 'yourRole')}>{model.yourRole}</dd></div>
+          </dl>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="section fde-guide__estimate" id="estimate" aria-labelledby="estimate-title">
+  <div class="container">
+    <div class="section__head" data-reveal-group>
+      <span class="accent-rule" data-reveal aria-hidden="true"></span>
+      <h2 id="estimate-title" data-reveal data-tina-field={tf(c.estimate, 'title')}>{c.estimate.title}</h2>
+      <p class="section__intro" data-reveal data-tina-field={tf(c.estimate, 'intro')}>{c.estimate.intro}</p>
+    </div>
+    <div class="fde-guide__estimate-sheet" data-reveal>
+      <p class="fde-guide__sheet-kicker">估算演示 / 非正式报价</p>
+      <p class="fde-guide__scroll-hint" aria-hidden="true">左右滑动查看完整估算表 →</p>
+      <div class="fde-guide__table-scroll" role="region" aria-label="人天估算示例表" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col" data-tina-field={tf(c.estimate.columns, 'task')}>{c.estimate.columns.task}</th>
+              <th scope="col" data-tina-field={tf(c.estimate.columns, 'role')}>{c.estimate.columns.role}</th>
+              <th scope="col" data-tina-field={tf(c.estimate.columns, 'days')}>{c.estimate.columns.days}</th>
+              <th scope="col" data-tina-field={tf(c.estimate.columns, 'evidence')}>{c.estimate.columns.evidence}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {c.estimate.items.map((item) => (
+              <tr>
+                <th scope="row" data-tina-field={tf(item, 'task')}>{item.task}</th>
+                <td data-tina-field={tf(item, 'role')}>{item.role}</td>
+                <td data-tina-field={tf(item, 'days')}>{item.days}</td>
+                <td data-tina-field={tf(item, 'evidence')}>{item.evidence}</td>
+              </tr>
+            ))}
+          </tbody>
+          <tfoot>
+            <tr><th scope="row" colspan="2">示例合计</th><td>{totalDays} 人天</td><td>需结合项目范围重新估算</td></tr>
+          </tfoot>
+        </table>
+      </div>
+      <p class="fde-guide__sheet-note" data-tina-field={tf(c.estimate, 'exampleNote')}>{c.estimate.exampleNote}</p>
+    </div>
+    <p class="fde-guide__assumptions" data-tina-field={tf(c.estimate, 'assumptions')}>{c.estimate.assumptions}</p>
+    <div class="fde-guide__change">
+      <h3 data-tina-field={tf(c.estimate, 'changeTitle')}>{c.estimate.changeTitle}</h3>
+      <ol class="fde-guide__change-steps">
+        {c.estimate.changeSteps.map((step, i) => (
+          <li>
+            <span class="fde-guide__number" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <h4 data-tina-field={tf(step, 'title')}>{step.title}</h4>
+            <p data-tina-field={tf(step, 'text')}>{step.text}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="fde-guide__fineprint" data-tina-field={tf(c.estimate, 'changeNote')}>{c.estimate.changeNote}</p>
+    </div>
+  </div>
+</section>
+
+<section class="section fde-guide__acceptance" aria-labelledby="acceptance-title">
+  <div class="container">
+    <div class="section__head" data-reveal-group>
+      <span class="accent-rule" data-reveal aria-hidden="true"></span>
+      <h2 id="acceptance-title" data-reveal data-tina-field={tf(c.acceptance, 'title')}>{c.acceptance.title}</h2>
+      <p class="section__intro" data-reveal data-tina-field={tf(c.acceptance, 'intro')}>{c.acceptance.intro}</p>
+    </div>
+    <div class="fde-guide__stages" data-reveal-group>
+      {c.acceptance.stages.map((stage, i) => (
+        <article data-reveal>
+          <span class="fde-guide__number" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <h3 data-tina-field={tf(stage, 'name')}>{stage.name}</h3>
+          <p data-tina-field={tf(stage, 'description')}>{stage.description}</p>
+        </article>
+      ))}
+    </div>
+    <div class="fde-guide__checklist">
+      <div class="fde-guide__checklist-head">
+        <span class="fde-guide__sheet-kicker">供讨论的检查项</span>
+        <h3 data-tina-field={tf(c.acceptance, 'checklistTitle')}>{c.acceptance.checklistTitle}</h3>
+      </div>
+      <ol>
+        {c.acceptance.checklist.map((row) => (
+          <li>
+            <h4 data-tina-field={tf(row, 'item')}>{row.item}</h4>
+            <p data-tina-field={tf(row, 'proof')}>{row.proof}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="fde-guide__fineprint" data-tina-field={tf(c.acceptance, 'note')}>{c.acceptance.note}</p>
+    </div>
+  </div>
+</section>
+
+{c.evidence.cases.length > 0 && (
+  <section class="section fde-guide__evidence" aria-labelledby="evidence-title">
+    <div class="container">
+      <div class="section__head">
+        <span class="accent-rule" aria-hidden="true"></span>
+        <h2 id="evidence-title" data-tina-field={tf(c.evidence, 'title')}>{c.evidence.title}</h2>
+        <p class="section__intro" data-tina-field={tf(c.evidence, 'intro')}>{c.evidence.intro}</p>
+      </div>
+      <ul class="fde-guide__case-list">
+        {c.evidence.cases.map((caseItem, i) => (
+          <li>
+            <a class="fde-guide__case-link" href={`#case-${caseItem.slug}`} data-case-open>
+              <span class="fde-guide__number" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <span data-tina-field={tf(caseItem, 'clientLabel')}>{caseItem.clientLabel}</span>
+              <strong data-tina-field={tf(caseItem, 'title')}>{caseItem.title}</strong>
+              <span class="fde-guide__case-takeaway" data-tina-field={tf(caseItem, 'decisionNote')}>{caseItem.decisionNote}</span>
+              <span>逐页查看案例 <span aria-hidden="true">↗</span></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div class="fde-guide__case-details">
+        {c.evidence.cases.map((caseItem, caseIndex) => (
+          <article class="fde-guide__case-detail" id={`case-${caseItem.slug}`}>
+            <p class="fde-guide__sheet-kicker" data-tina-field={tf(caseItem, 'clientLabel')}>{caseItem.clientLabel}</p>
+            <h3 data-tina-field={tf(caseItem, 'title')}>{caseItem.title}</h3>
+            <p class="fde-guide__case-takeaway"><strong>选型参考：</strong><span data-tina-field={tf(caseItem, 'decisionNote')}>{caseItem.decisionNote}</span></p>
+            <dl>
+              <div><dt>业务问题</dt><dd data-tina-field={tf(caseItem, 'situation')}>{caseItem.situation}</dd></div>
+              <div><dt>实施范围</dt><dd data-tina-field={tf(caseItem, 'work')}>{caseItem.work}</dd></div>
+              <div><dt>实际结果</dt><dd data-tina-field={tf(caseItem, 'result')}>{caseItem.result}</dd></div>
+            </dl>
+            <p class="fde-guide__fineprint" data-tina-field={tf(caseItem, 'sourceNote')}>{caseItem.sourceNote}</p>
+            {caseItem.sourceUrl && <p><a href={caseItem.sourceUrl} target="_blank" rel="noopener noreferrer">查看获准公开的来源 <span class="sr-only">（在新标签页打开）</span></a></p>}
+            <div class="fde-guide__deck" data-case-deck>
+              {caseItem.slides.map((slide, pageIndex) => <FdeCaseSlide slide={slide} caseIndex={caseIndex} pageIndex={pageIndex} pageCount={caseItem.slides.length} clientLabel={caseItem.clientLabel} />)}
+            </div>
+          </article>
+        ))}
+      </div>
+      <dialog class="fde-guide__dialog" aria-labelledby="case-dialog-title" data-case-dialog>
+        <div class="fde-guide__dialog-top">
+          <h3 id="case-dialog-title" data-case-dialog-title>案例详情</h3>
+          <button type="button" class="fde-guide__dialog-close" data-case-close aria-label="关闭案例">关闭 <span aria-hidden="true">×</span></button>
+        </div>
+        <div data-case-dialog-content></div>
+        <nav class="fde-guide__dialog-nav" aria-label="案例翻页">
+          <button type="button" data-case-prev aria-label="上一页">← 上一页</button>
+          <span data-case-counter aria-live="polite"></span>
+          <button type="button" data-case-next aria-label="下一页">下一页 →</button>
+        </nav>
+        <p class="fde-guide__dialog-source" data-case-source></p>
+      </dialog>
+    </div>
+  </section>
+)}
+
+<Cta copy={c.cta} />

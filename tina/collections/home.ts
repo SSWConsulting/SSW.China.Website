@@ -45,6 +45,7 @@ export const HomeCollection: Collection = {
       ),
       text('modes', '协作方式', { required: true }),
       longText('note', '补充说明', { required: true }),
+      text('linkLabel', '交付方式比较页链接', { required: true }),
     ]),
     group('cases', '案例', [text('title', '标题', { required: true })], {
       description: '案例内容在「站点设置 → 案例」。',
