@@ -74,6 +74,17 @@
     margin-block-start: var(--s-8);
   }
 
+  .fde__more {
+    margin-block-start: var(--s-24);
+  }
+
+  .fde__more a {
+    color: var(--c-brand-text);
+    font-weight: 600;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 5px;
+  }
+
   @media (min-width: 1024px) {
     .timeline {
       /* 横向四阶段时间线（文档 §FDE）。不使用横向拖动或轮播。 */

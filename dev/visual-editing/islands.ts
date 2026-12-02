@@ -11,7 +11,7 @@
 import { requestWithMetadata } from '@tinacms/astro';
 import type { IslandConfig, IslandRegistry } from '@tinacms/astro/experimental';
 import client from '../../tina/__generated__/client';
-import { about, chinafy, deck, home } from '../../src/lib/pages.ts';
+import { about, chinafy, deck, fdeService, home } from '../../src/lib/pages.ts';
 import { clientLogo, site, statistic, toSiteConfig } from '../../src/config/site.ts';
 import siteRaw from '../../content/settings/site.json' with { type: 'json' };
 import {
@@ -25,6 +25,7 @@ import ServiceMain from '../../src/components/pages/ServiceMain.astro';
 import AppsMain from '../../src/components/pages/AppsMain.astro';
 import ChinafyMain from '../../src/components/pages/ChinafyMain.astro';
 import AboutMain from '../../src/components/pages/AboutMain.astro';
+import FdeServiceMain from '../../src/components/pages/FdeServiceMain.astro';
 import DeckStage from '../../src/components/pages/DeckStage.astro';
 import HeroCopy from '../../src/components/sections/home/HeroCopy.astro';
 import ServicesBody from '../../src/components/sections/home/ServicesBody.astro';
@@ -200,6 +201,13 @@ export const islands: IslandRegistry = {
     ChinafyMain,
     { tag: 'main' },
     (draft) => ({ c: withShape(draft, chinafy) }),
+  ),
+  fdeService: pageIsland(
+    () => doc(client.queries.fdeService({ relativePath: 'fde-service.json' })),
+    'fdeService',
+    FdeServiceMain,
+    { tag: 'main' },
+    (draft) => ({ c: withShape(draft, fdeService) }),
   ),
   about: pageIsland(
     () => doc(client.queries.about({ relativePath: 'about.json' })),

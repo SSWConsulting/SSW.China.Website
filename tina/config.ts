@@ -7,6 +7,7 @@ import {
   AppsCollection,
   ChinafyCollection,
   DeckCollection,
+  FdeServiceCollection,
   ServiceCollection,
 } from './collections/pages';
 
@@ -46,6 +47,7 @@ export default defineConfig({
       HomeCollection,
       ServiceCollection,
       AppsCollection,
+      FdeServiceCollection,
       ChinafyCollection,
       AboutCollection,
       DeckCollection,

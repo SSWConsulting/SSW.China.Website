@@ -1,5 +1,5 @@
 import type { Collection, TinaField } from 'tinacms';
-import { flag, group, image, items, lines, longText, strings, text } from '../fields';
+import { flag, group, image, items, lines, longText, number, strings, text } from '../fields';
 import { ctaOverride, localPreview, seo } from './common';
 
 /**
@@ -194,6 +194,148 @@ export const AppsCollection: Collection = {
       text('eyebrow', '小标题', { required: true }),
       text('title', '标题', { required: true }),
       faqItems(true),
+    ]),
+  ],
+};
+
+/** FDE / 外包 / 自建团队的决策指南。案例只录入已获公开许可且已脱敏的内容。 */
+export const FdeServiceCollection: Collection = {
+  name: 'fdeService',
+  label: '页面：交付方式怎么选',
+  path: 'content/pages',
+  format: 'json',
+  match: { include: 'fde-service' },
+  ui: { ...fixed, ...localPreview(() => '/fde-service/') },
+  fields: [
+    seo,
+    text('name', '面包屑名称', { required: true }),
+    group('hero', '首屏', [
+      text('eyebrow', '小标题', { required: true }),
+      lines('title', '大标题', { required: true, description: '换行 = 页面上的断行。' }),
+      longText('lede', '导语', { required: true }),
+      longText('note', '商业条款说明', { required: true }),
+    ]),
+    group('decision', '三个决策问题', [
+      text('title', '标题', { required: true }),
+      items(
+        'questions',
+        '问题',
+        [
+          text('question', '问题', { required: true }),
+          longText('answer', '判断方法', { required: true }),
+        ],
+        'question',
+      ),
+    ]),
+    group('comparison', '三种方式对照', [
+      text('title', '标题', { required: true }),
+      longText('intro', '说明', { required: true }),
+      items(
+        'models',
+        '交付方式',
+        [
+          text('name', '名称', { required: true }),
+          longText('summary', '简述', { required: true }),
+          longText('fit', '适合', { required: true }),
+          longText('notFit', '不适合', { required: true }),
+          longText('pricing', '如何计费', { required: true }),
+          longText('deliverables', '交付什么', { required: true }),
+          longText('yourRole', '客户需参与什么', { required: true }),
+        ],
+        'name',
+      ),
+    ]),
+    group('estimate', '人天估算与范围变更', [
+      text('title', '标题', { required: true }),
+      longText('intro', '导语', { required: true }),
+      group('columns', '估算表列名', [
+        text('task', '工作项', { required: true }),
+        text('role', '参与角色', { required: true }),
+        text('days', '人天', { required: true }),
+        text('evidence', '可检查的结果', { required: true }),
+      ]),
+      items(
+        'items',
+        '估算工作项（示例）',
+        [
+          text('task', '工作项', { required: true }),
+          text('role', '参与角色', { required: true }),
+          number('days', '示例人天', { required: true }),
+          longText('evidence', '可检查的结果', { required: true }),
+        ],
+        'task',
+      ),
+      longText('exampleNote', '示例免责声明', { required: true }),
+      longText('assumptions', '估算前提', { required: true }),
+      text('changeTitle', '变更标题', { required: true }),
+      items(
+        'changeSteps',
+        '变更步骤',
+        [text('title', '步骤', { required: true }), longText('text', '说明', { required: true })],
+        'title',
+      ),
+      longText('changeNote', '变更规则说明', { required: true }),
+    ]),
+    group('acceptance', '初验、终验与示例清单', [
+      text('title', '标题', { required: true }),
+      longText('intro', '导语', { required: true }),
+      items(
+        'stages',
+        '验收阶段',
+        [
+          text('name', '阶段', { required: true }),
+          longText('description', '说明', { required: true }),
+        ],
+        'name',
+      ),
+      text('checklistTitle', '示例清单标题', { required: true }),
+      items(
+        'checklist',
+        '清单项目',
+        [
+          text('item', '检查项', { required: true }),
+          longText('proof', '可核对的材料', { required: true }),
+        ],
+        'item',
+      ),
+      longText('note', '清单免责声明', { required: true }),
+    ]),
+    group('evidence', '案例证据（未录入时不显示）', [
+      text('title', '标题', { required: true }),
+      longText('intro', '说明', { required: true }),
+      items(
+        'cases',
+        '已获授权案例',
+        [
+          text('slug', '分享链接标识（英文小写）', { required: true }),
+          text('title', '案例标题', { required: true }),
+          text('clientLabel', '获准公开的客户名或匿名描述', { required: true }),
+          longText('situation', '业务问题', { required: true }),
+          longText('work', '实际实施范围', { required: true }),
+          longText('result', '实际结果（含口径与时间）', { required: true }),
+          longText('sourceNote', '证据来源说明', { required: true }),
+          text('sourceUrl', '获准公开的独立来源链接'),
+          items(
+            'slides',
+            '获准公开的 PPT 页面（仅图片，不上传原 PPT）',
+            [
+              { type: 'image', name: 'src', label: '导出图片', required: true },
+              number('w', '原始宽度（px）', { required: true }),
+              number('h', '原始高度（px）', { required: true }),
+              longText('alt', '图片文字替代', { required: true }),
+              longText('caption', '图片说明', { required: true }),
+            ],
+            'caption',
+          ),
+        ],
+        'title',
+        { description: '仅在客户明确授权公开、逐页脱敏且来源已核对后录入。' },
+      ),
+    ]),
+    group('cta', '收尾 CTA', [
+      text('title', '标题', { required: true }),
+      longText('lead', '导语', { required: true }),
+      text('button', '按钮', { required: true }),
     ]),
   ],
 };

@@ -17,9 +17,12 @@ The only runtime dependency is [`cobe`](https://www.npmjs.com/package/cobe) (13 
 | `/services/ai-apps/`     | Custom AI applications (AI 应用定制)                                                                                                                                                                              |
 | `/chinafy/`              | Chinafy: helping overseas apps enter the Chinese market (content taken from the existing page of the same name on ssw.cn)                                                                                         |
 | `/about/`                | About SSW China                                                                                                                                                                                                   |
+| `/fde-service/`          | Draft decision guide comparing FDE, traditional outsourcing and an in-house team; includes clearly marked illustrative pricing and acceptance examples. Not yet approved for production.                          |
 | `/deck/`                 | Presentation carousel: a full-screen, auto-playing deck of the three core AI services for big screens at trade shows and events (`?motion=on` overrides the system's reduced-motion setting, see DECISIONS §58.2) |
 
 The three cards on the home page link to the matching service pages, and each service page links to the others at the bottom. All pages except `/deck/` share the same navigation, footer, contact panel and bundles (one CSS file, one JS file).
+
+The `/fde-service/` page is for PR preview until the actual person-day billing template and acceptance checklist are reviewed. Its 10-day example is illustrative, not a quote. The evidence section stays hidden until a client-approved, redacted case deck is provided. See [`docs/PENDING-ASSETS.md`](docs/PENDING-ASSETS.md) for the release gate.
 
 `/deck/` is the exception. It has no navigation or footer and ships its own slim `deck.css` / `deck.ts` (it does not load `index.css` or `main.ts`), reusing only the tokens, base styles and the global motion switch. It is not linked from the navigation, carries `noindex`, and is a standalone URL for event screens.
 
